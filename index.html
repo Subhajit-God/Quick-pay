@@ -3,63 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b7852">
-  <meta name="description" content="Create UPI payment links and QR codes quickly.">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Create and share UPI payment requests. Quick UPI Pay does not verify payments.">
+  <title>Quick UPI Pay — Version 2.0</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <title>Quick UPI Pay</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
-  <script src="app.js" defer></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Quick UPI Pay home">
+      <span class="brand-mark">₹</span>
+      <span><strong id="brandNameTop">Quick UPI Pay</strong><small>VERSION 2.0</small></span>
+    </a>
+    <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">☼</button>
+  </header>
+
   <main class="shell">
-    <header class="top">
-      <div class="brand-icon" aria-hidden="true">₹</div>
-      <div><p class="eyebrow">SIMPLE • FAST • UPI</p><h1>Quick UPI Pay</h1><p class="sub">Create a payment link or QR code</p></div>
-    </header>
-
-    <section class="card">
-      <div class="section-heading"><span class="step">1</span><div><h2>Recipient details</h2><p>Your saved recipient UPI ID</p></div></div>
-      <label for="upi">Fixed UPI ID</label>
-      <div class="inline-field"><input id="upi" autocomplete="off" inputmode="email" value="subhajitdas2012@nyes" aria-describedby="upiStatus"><button id="saveUpi" class="secondary" type="button">Save</button></div>
-      <p id="upiStatus" class="hint">Check the UPI ID carefully. It is saved only in this browser.</p>
-    </section>
-
-    <section class="card">
-      <div class="section-heading"><span class="step">2</span><div><h2>Payment details</h2><p>Choose an amount and add a note.</p></div></div>
-      <label for="amount">Amount (INR ₹)</label>
-      <div class="amount-wrap"><span>₹</span><input id="amount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" placeholder="0.00"></div>
-      <div class="quick-amounts" aria-label="Quick amounts">
-        <button type="button" data-amount="20">₹20</button><button type="button" data-amount="50">₹50</button><button type="button" data-amount="100">₹100</button><button type="button" data-amount="200">₹200</button>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SIMPLE • QUICK • CLEAR</p>
+        <h1>UPI payment requests,<br><span>made simpler.</span></h1>
+        <p class="muted">Create a payment link or QR code and share it securely.</p>
       </div>
-      <label for="note">Payment note</label>
-      <input id="note" maxlength="80" placeholder="e.g. Ice cream purchase" autocomplete="off">
-      <button id="generate" class="primary" type="button">Generate payment link &amp; QR</button>
-      <p id="error" class="error" role="alert"></p>
+      <div class="hero-chip"><span class="pulse"></span> Request creator · Not a payment processor</div>
     </section>
 
-    <section id="result" class="card result" hidden>
-      <div class="section-heading"><span class="step">✓</span><div><h2>Payment request ready</h2><p>Review the details before sharing.</p></div></div>
-      <div class="summary"><div><span>Payee UPI ID</span><strong id="showUpi"></strong></div><div><span>Amount</span><strong id="showAmount"></strong></div><div><span>Note</span><strong id="showNote"></strong></div></div>
-      <div class="qr-area"><div id="qrcode" aria-label="UPI payment QR code"></div><p>Scan with a compatible UPI app.</p></div>
-      <a id="payLink" class="primary pay-link" href="#">Open UPI app</a>
-      <div class="actions"><button id="copyLink" class="secondary" type="button">Copy payment link</button><button id="shareLink" class="secondary" type="button">Share</button></div>
-      <button id="downloadQr" class="text-button" type="button">Download QR image</button>
-      <p class="notice">This creates a payment request only. Payment is not confirmed by this page. Check the status in your UPI app or bank account.</p>
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-view="create">Create</button>
+      <button class="tab" data-view="history">History <span id="historyCount" class="count">0</span></button>
+      <button class="tab" data-view="settings">Settings</button>
+    </nav>
+
+    <section id="view-create" class="view active">
+      <div class="grid-main">
+        <article class="panel create-panel">
+          <div class="panel-heading"><div><p class="eyebrow">NEW REQUEST</p><h2>Create payment request</h2></div><span class="step">01 / 03</span></div>
+          <form id="requestForm">
+            <label for="upiId">Your UPI ID</label>
+            <input id="upiId" name="upiId" autocomplete="off" placeholder="name@bank" required maxlength="100">
+            <p class="hint">Use an ID you control. Check it carefully before sharing.</p>
+            <label for="amount">Amount <span class="optional">INR</span></label>
+            <div class="amount-wrap"><span>₹</span><input id="amount" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
+            <div class="favourites" id="favouriteButtons" aria-label="Favourite amounts"></div>
+            <label for="note">Payment note <span class="optional">OPTIONAL</span></label>
+            <input id="note" maxlength="80" placeholder="e.g. Book order, class fee">
+            <button class="primary-btn" type="submit">Generate payment request <span>→</span></button>
+          </form>
+          <div class="safety-note"><span>ⓘ</span><p><strong>Safety:</strong> This app only creates a UPI request. It cannot confirm whether money was received. Never enter or share your UPI PIN or OTP here.</p></div>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR REQUEST</p><h2>Preview & share</h2></div><span class="status-pill" id="resultStatus">Waiting</span></div>
+          <div id="emptyResult" class="empty-state"><div class="empty-icon">▦</div><h3>Your QR appears here</h3><p>Create a request to generate a QR code and payment link.</p></div>
+          <div id="resultContent" class="result-content hidden">
+            <div class="qr-frame"><div id="qrcode"></div></div>
+            <div class="amount-display" id="resultAmount">₹0.00</div>
+            <p class="result-note" id="resultNote"></p>
+            <div class="upi-line"><span>PAY TO</span><strong id="resultUpi"></strong></div>
+            <div class="action-grid">
+              <button id="downloadQr" class="secondary-btn">↓ Download QR</button>
+              <button id="shareRequest" class="secondary-btn">↗ Share</button>
+              <button id="copyLink" class="secondary-btn">▣ Copy link</button>
+              <button id="printReceipt" class="secondary-btn">▤ Print receipt</button>
+            </div>
+            <p class="hint center">The recipient's UPI app handles the payment. Always verify the transaction in your own bank/UPI app.</p>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section class="card settings">
-      <h2>Install this app</h2>
-      <p>On Android Chrome, open the browser menu and choose <strong>Install app</strong> or <strong>Add to Home screen</strong> after hosting this website over HTTPS.</p>
-      <button id="installBtn" class="secondary" type="button" hidden>Install Quick UPI Pay</button>
+    <section id="view-history" class="view">
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">LOCAL ACTIVITY</p><h2>Payment request history</h2></div><button id="clearHistory" class="text-btn">Clear history</button></div>
+        <div class="history-tools">
+          <input id="historySearch" type="search" placeholder="Search note, UPI ID or amount…" aria-label="Search history">
+          <select id="historyFilter" aria-label="Filter history"><option value="all">All requests</option><option value="today">Today</option><option value="week">Last 7 days</option></select>
+        </div>
+        <div id="historyList" class="history-list"><div class="empty-state compact"><div class="empty-icon">◷</div><h3>No requests yet</h3><p>Your generated requests will appear here on this device.</p></div></div>
+        <p class="hint">History records requests generated in this browser only. It is not a bank statement or proof of payment.</p>
+      </article>
     </section>
-    <footer>Quick UPI Pay · No payment processing · No passwords or PINs collected</footer>
+
+    <section id="view-settings" class="view">
+      <div class="settings-grid">
+        <article class="panel">
+          <p class="eyebrow">PERSONALISE</p><h2>Brand settings</h2>
+          <label for="brandName">Display name</label><input id="brandName" maxlength="32" placeholder="Quick UPI Pay">
+          <label for="brandTagline">Tagline</label><input id="brandTagline" maxlength="60" placeholder="Simple • Quick • Clear">
+          <label for="brandColor">Brand accent</label><input id="brandColor" type="color" value="#6d5dfc">
+          <button id="saveBrand" class="primary-btn">Save branding</button>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">YOUR DETAILS</p><h2>UPI profile</h2>
+          <label for="settingsUpi">Default UPI ID</label><input id="settingsUpi" maxlength="100" placeholder="name@bank">
+          <p class="hint">You can change this whenever needed. The app does not validate ownership of a UPI ID.</p>
+          <button id="saveUpi" class="secondary-btn full">Save UPI ID</button>
+          <div class="divider"></div>
+          <h3>Favourite amounts</h3>
+          <p class="hint">Tap an amount on the Create screen to fill it quickly.</p>
+          <div id="favouriteManager" class="favourite-manager"></div>
+          <div class="inline-form"><input id="newFavourite" type="number" min="1" max="1000000" step="0.01" placeholder="Add amount"><button id="addFavourite" class="secondary-btn">Add</button></div>
+        </article>
+        <article class="panel privacy-panel">
+          <p class="eyebrow">PRIVACY & SECURITY</p><h2>How this app works</h2>
+          <ul class="plain-list">
+            <li>Request history and settings stay in this browser's local storage.</li>
+            <li>No UPI PIN, OTP, bank password or card details are requested.</li>
+            <li>Payment status is never automatically verified or confirmed.</li>
+            <li>To confirm a payment, check your bank or official UPI app independently.</li>
+          </ul>
+          <button id="exportData" class="secondary-btn full">Export my request history (JSON)</button>
+        </article>
+      </div>
+    </section>
+
+    <footer><strong id="footerBrand">Quick UPI Pay</strong> · Version 2.0 <span>Payment requests only — not payment verification.</span></footer>
   </main>
-  <script>
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
-  </script>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="printArea" class="print-area"></div>
 </body>
 </html>

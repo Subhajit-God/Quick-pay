@@ -1,13 +1,17 @@
 {
   "name": "Quick UPI Pay",
-  "short_name": "UPI Pay",
-  "description": "Create UPI payment links and QR codes quickly.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "short_name": "Quick UPI",
+  "description": "Create and share UPI payment requests. Does not verify payments.",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#f3f8f5",
-  "theme_color": "#0b7852",
+  "background_color": "#f4f6fb",
+  "theme_color": "#101827",
   "icons": [
-    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
