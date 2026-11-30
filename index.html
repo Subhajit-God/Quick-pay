@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#080d1c">
   <meta name="description" content="Create and share UPI payment requests. Quick UPI Pay does not verify payments.">
   <title>Quick UPI Pay — Version 2.0</title>
   <link rel="manifest" href="manifest.json">
@@ -24,7 +24,7 @@
   <main class="shell">
     <section class="hero">
       <div>
-        <p class="eyebrow">SIMPLE • QUICK • CLEAR</p>
+        <p class="eyebrow">PAYMENT INTERFACE / 02.0</p>
         <h1>UPI payment requests,<br><span>made simpler.</span></h1>
         <p class="muted">Create a payment link or QR code and share it securely.</p>
       </div>
@@ -44,7 +44,7 @@
           <form id="requestForm">
             <label for="upiId">Your UPI ID</label>
             <input id="upiId" name="upiId" autocomplete="off" placeholder="name@bank" required maxlength="100">
-            <p class="hint">Use an ID you control. Check it carefully before sharing.</p>
+            <p class="hint">Saved in this browser for your next visit. Change it any time in Settings.</p>
             <label for="amount">Amount <span class="optional">INR</span></label>
             <div class="amount-wrap"><span>₹</span><input id="amount" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
             <div class="favourites" id="favouriteButtons" aria-label="Favourite amounts"></div>
@@ -99,7 +99,7 @@
         <article class="panel">
           <p class="eyebrow">YOUR DETAILS</p><h2>UPI profile</h2>
           <label for="settingsUpi">Default UPI ID</label><input id="settingsUpi" maxlength="100" placeholder="name@bank">
-          <p class="hint">You can change this whenever needed. The app does not validate ownership of a UPI ID.</p>
+          <p class="hint">Stored only in this browser. It will be pre-filled next time you open the app. The app cannot verify ownership.</p>
           <button id="saveUpi" class="secondary-btn full">Save UPI ID</button>
           <div class="divider"></div>
           <h3>Favourite amounts</h3>
